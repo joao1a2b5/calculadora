@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      background: #1e1e2f;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      width: 300px;
+    }
+
+    .display {
+      background: #000;
+      color: #0f0;
+      font-size: 2em;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: right;
+      margin-bottom: 15px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background: #ff9500;
+      color: white;
+    }
+
+    .equal {
+      background: #34c759;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .clear {
+      background: #ff3b30;
+      color: white;
+    }
+
+    .number {
+      background: #2c2c3e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button class="operator" onclick="append('%','%')">%</button>
+    <button class="operator" onclick="append('÷','/')">÷</button>
+    <button class="operator" onclick="append('×','*')">×</button>
+
+    <button class="number" onclick="append('7','7')">7</button>
+    <button class="number" onclick="append('8','8')">8</button>
+    <button class="number" onclick="append('9','9')">9</button>
+    <button class="operator" onclick="append('−','-')">−</button>
+
+    <button class="number" onclick="append('4','4')">4</button>
+    <button class="number" onclick="append('5','5')">5</button>
+    <button class="number" onclick="append('6','6')">6</button>
+    <button class="operator" onclick="append('+','+')">+</button>
+
+    <button class="number" onclick="append('1','1')">1</button>
+    <button class="number" onclick="append('2','2')">2</button>
+    <button class="number" onclick="append('3','3')">3</button>
+    <button class="equal" onclick="calculate()">=</button>
+
+    <button class="number" onclick="append('0','0')">0</button>
+    <button class="number" onclick="append('.','.')">.</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById('display');
+  let expression = '';
+
+  function append(show, real) {
+    if (display.innerText === '0') {
+      display.innerText = show;
+    } else {
+      display.innerText += show;
+    }
+    expression += real;
+  }
+
+  function clearDisplay() {
+    display.innerText = '0';
+    expression = '';
+  }
+
+  function calculate() {
+    try {
+      display.innerText = eval(expression);
+      expression = display.innerText;
+    } catch {
+      display.innerText = 'Erro';
+      expression = '';
+    }
+  }
+
+  // Teclado
+  document.addEventListener('keydown', (e) => {
+    if (!isNaN(e.key)) append(e.key, e.key);
+    if (e.key === '+') append('+', '+');
+    if (e.key === '-') append('−', '-');
+    if (e.key === '*') append('×', '*');
+    if (e.key === '/') append('÷', '/');
+    if (e.key === '.') append('.', '.');
+
+    if (e.key === 'Enter') calculate();
+    if (e.key === 'Backspace') {
+      display.innerText = display.innerText.slice(0, -1) || '0';
+      expression = expression.slice(0, -1);
+    }
+  });
+</script>
+
+</body>
+</html>
